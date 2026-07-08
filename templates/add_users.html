@@ -3,6 +3,10 @@
 <head>
     <title>Add User</title>
     <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+
+    <meta name="theme-color" content="#4CAF50">
 </head>
 <body>
 
@@ -41,6 +45,17 @@
     </form>
 
 </div>
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    navigator.serviceWorker.register("/static/service-worker.js")
+        .then(() => console.log("Service Worker Registered"));
+
+}
+
+</script>
 
 </body>
 </html>
