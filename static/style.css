@@ -1,7 +1,23 @@
 body {
     font-family: Arial, sans-serif;
     background: #f5f7fa;
-    padding: 30px;
+    margin: 0;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@media(min-width:769px){
+
+    body{
+        padding:30px;
+    }
+
 }
 
 h1 {
@@ -46,6 +62,7 @@ h1 {
     padding: 20px;
     margin: 20px auto;
     width: 100%;
+    overflow-x: auto;
     max-width: 1100px;
     border-radius: 8px;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
@@ -59,6 +76,8 @@ h1 {
     text-decoration: none;
     border-radius: 5px;
     margin-bottom: 15px;
+    margin: 20px auto;
+    box-sizing: border-box;
 }
 
 .back-btn:hover {
@@ -85,14 +104,29 @@ input {
     border-radius: 5px;
 }
 
+.edit-btn,
+.delete-btn{
+
+    width:auto;
+    display:inline-block;
+    padding:8px 16px;
+    margin:2px;
+
+}
+
 button {
     background: #0b5ed7;
     color: white;
     border: none;
+    min-height: 48px;
     padding: 12px 25px;
     font-size: 16px;
-    border-radius: 5px;
+    border-radius:10px;
     cursor: pointer;
+}
+
+.back-btn{
+    display:inline-block;
 }
 
 button:hover {
@@ -145,19 +179,8 @@ th {
 .filter-btn:hover {
     opacity: 0.9;
 }
-.delete-btn {
-    background: #dc3545;
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-}
 
-.delete-btn:hover {
-    background: #bb2d3b;
-}
+
 .export-container {
     text-align: right;
     margin-bottom: 10px;

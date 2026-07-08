@@ -67,33 +67,33 @@
 
 <div class="card">
     <h2>Recent Entries</h2>
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>S.No.</th>
+                <th>Customer ID</th>
+                <th>Amount (₹)</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
 
-<table>
-    <tr>
-        <th>S.No.</th>
-        <th>Customer ID</th>
-        <th>Amount (₹)</th>
-        <th>Date</th>
-        <th>Action</th>
-    </tr>
-
-    {% for row in records %}
-    <tr>
-        <td>{{ row.id }}</td>
-        <td>{{ row.customer }}</td>
-        <td>{{ row.ammount }}</td>
-        <td>{{ row.date[:10] }}</td>
-        <td>
-            <form method="POST" action="/delete/{{ row.id }}"
-                  onsubmit="return confirm('Are you sure you want to delete this entry?');">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <button class="delete-btn" type="submit">Delete</button>
-            </form>
-        </td>
-    </tr>
-    {% endfor %}
-</table>
-
+            {% for row in records %}
+            <tr>
+                <td>{{ row.id }}</td>
+                <td>{{ row.customer }}</td>
+                <td>{{ row.ammount }}</td>
+                <td>{{ row.date[:10] }}</td>
+                <td>
+                    <form method="POST" action="/delete/{{ row.id }}"
+                        onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="delete-btn" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
 </div>
 
 <script>

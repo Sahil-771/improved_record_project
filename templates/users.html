@@ -18,47 +18,53 @@
 <a href="{{ url_for('add_users') }}">
     <button>Add New User</button>
 </a>
+<div class="card">
+    <table >
 
-<table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Action</th>
+        </tr>
 
-<tr>
-    <th>ID</th>
-    <th>Username</th>
-    <th>Action</th>
-</tr>
+        {% for user in users %}
 
-{% for user in users %}
+        <tr>
 
-<tr>
+            <td>{{ user.id }}</td>
 
-    <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
 
-    <td>{{ user.username }}</td>
+                <td>
+                    <button class="edit-btn">
+                        <a href="{{ url_for('edit_user', id=user.id) }}" style="color: white; text-decoration: none;">
+                            Edit
+                        </a>
+                    </button>
+                    <form
+                        method="POST"
+                        action="{{ url_for('delete_user', id=user.id) }}"
+                        style="display:inline;"
+                        onsubmit="return confirm('Delete user {{ user.username }}?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-    <td>
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
-        <form method="POST"
-              action="{{ url_for('delete_user', id=user.id) }}"
-              onsubmit="return confirm('Delete user {{ user.username }}?');">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button type="submit">
-                Delete
-            </button>
+                        <button type="submit" class="delete-btn">
+                            Delete
+                        </button>
 
-            <a href="{{ url_for('edit_user', id=user.id) }}">
-            <button type="button" class="edit-btn">
-                ✏️ Edit
-            </button>
-            </a>
-        </form>
+                    </form>
 
-    </td>
+                </td>
 
-</tr>
 
-{% endfor %}
+        </tr>
 
-</table>
+        {% endfor %}
+
+    </table>
+</div>
 <script>
 
 if ("serviceWorker" in navigator) {
