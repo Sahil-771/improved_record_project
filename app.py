@@ -33,14 +33,15 @@ app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
 database_url = os.getenv("DATABASE_URL")
 
-# Railway compatibility (some environments use postgres://)
 if database_url:
     database_url = database_url.replace("postgres://", "postgresql://", 1)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = (
     database_url or "sqlite:///app.db"
 )
+
 print("Database:", app.config["SQLALCHEMY_DATABASE_URI"])
+
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SECURE"] = False #true when deployed on https
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
@@ -120,24 +121,24 @@ def logout():
     return redirect(url_for("login"))
 
 
-@app.route('/create-admin')
-def create_admin():
+# @app.route('/create-admin')
+# def create_admin():
 
-    user = User.query.filter_by(username="admin").first()
+#     user = User.query.filter_by(username="admin").first()
 
-    if user:
-        return "Admin already exists."
+#     if user:
+#         return "Admin already exists."
 
-    admin = User(
-        username="admin",
-        password=generate_password_hash("admin123"),
-        role="admin"
-    )
+#     admin = User(
+#         username="admin",
+#         password=generate_password_hash("admin123"),
+#         role="admin"
+#     )
 
-    db.session.add(admin)
-    db.session.commit()
+#     db.session.add(admin)
+#     db.session.commit()
 
-    return "Admin created successfully."
+#     return "Admin created successfully."
 
 
 @app.route("/users")
