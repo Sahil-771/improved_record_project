@@ -1,4 +1,4 @@
-const CACHE_NAME = "milk-dairy-v1";
+const CACHE_NAME = "milk-dairy-v2";
 
 const urlsToCache = [
     "/",
