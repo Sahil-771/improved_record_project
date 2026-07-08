@@ -30,10 +30,19 @@ load_dotenv()
 app = Flask(__name__)
 
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
+
+database_url = os.getenv("DATABASE_URL")
+
+# Railway compatibility (some environments use postgres://)
+if database_url:
+    database_url = database_url.replace("postgres://", "postgresql://", 1)
+
+app.config["SQLALCHEMY_DATABASE_URI"] = (
+    database_url or "sqlite:///app.db"
+)
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SECURE"] = False #true when deployed on https
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
