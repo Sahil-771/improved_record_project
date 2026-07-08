@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filter Dairy Records</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<a href="{{ url_for('home') }}" class="back-btn">
+    ⬅ Back to Home
+</a>
+
+<h1>Filter Dairy Records</h1>
+
+<div class="card">
+    <h2>Filter Data for Customer ID</h2>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-row">
+            <div>
+                <label for = "customer_id">Customer ID</label>
+                <input type="TEXT" name="customer_id" placeholder="Enter Customer ID" value="{{ customer_id }}" required>
+            </div>
+
+            <div>
+                <label for = "start_date">Start Date</label>
+                <input type="date" name="start_date" value="{{ start_date }}" required>
+            </div>
+
+            <div>
+                <label for = "end_date">End Date</label>
+                <input type="date" name="end_date" value="{{ end_date }}" required>
+            </div>
+
+            <button type="submit">Filter</button>
+        </div>
+    </form>
+</div>
+
+{% if records %}
+<div class="card">
+    <h2>Filtered Entries for Customer ID {{ customer_id }}</h2>
+    <div class="export-container">
+    <form method="POST" action="/export">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="customer_id" value="{{ customer_id }}">
+        <input type="hidden" name="start_date" value="{{ start_date }}">
+        <input type="hidden" name="end_date" value="{{ end_date }}">
+        <button type="submit" class="export-btn">
+            ⬇ Export to Excel
+        </button>
+    </form>
+    <form method="POST" action="/export-pdf" style="display:inline;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="customer_id" value="{{ customer_id }}">
+        <input type="hidden" name="start_date" value="{{ start_date }}">
+        <input type="hidden" name="end_date" value="{{ end_date }}">
+        <button type="submit" class="pdf-btn">
+            📄 Export to PDF
+        </button>
+    </form>
+
+    </div>
+
+    
+
+    <table>
+        <tr>
+            <th>S.No.</th>
+            {% if show_customer %}
+            <th>Customer ID</th>
+            {% endif %}
+            <th>Amount (₹)</th>
+            <th>Date</th>
+            
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row.id }}</td>
+            {% if show_customer %}
+            <td>{{ row.customer }}</td>
+            {% endif %}
+            <td>{{ row.ammount }}</td>
+            <td>{{ row.date[:10] }}</td>
+            
+        </tr>
+        {% endfor %}
+
+        <tr class="total-row">
+            <td colspan="2"><strong>Total Amount</strong></td>
+            <td><strong>Rs. {{ total_amount }}</strong></td>
+            <td></td>
+        </tr>
+    </table>
+</div>
+{% endif %}
+
+</body>
+</html>

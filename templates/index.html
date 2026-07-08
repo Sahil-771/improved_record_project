@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Milk Dairy Record</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>Milk Dairy Record</h1>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}" id="flash-message">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+<form method="POST" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Logout</button>
+</form>
+{% if current_user.role == "admin" %}
+<a href="{{ url_for('users') }}">
+    <button type="button">Manage Users</button>
+</a>
+{% endif %}
+<div class="card">
+    <div class="filter-header" onclick="toggleFilter()">
+        <span>Filter Records</span>
+        <span id="arrow">▼</span>
+    </div>
+
+    <div class="filter-body" id="filterBody">
+        <a href="/filter" class="filter-btn">
+            Go to Filter Page →
+        </a>
+    </div>
+</div>
+
+
+<div class="card">
+    <h2>Enter Data</h2>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="form-row">
+            <div>
+                <label>Customer ID</label>
+                <input type="number" name="customer_id" placeholder="Enter Customer ID" required>
+            </div>
+
+            <div>
+                <label>Amount (₹)</label>
+                <input type="number" name="ammount" placeholder="Enter Amount" required>
+            </div>
+
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Recent Entries</h2>
+
+<table>
+    <tr>
+        <th>S.No.</th>
+        <th>Customer ID</th>
+        <th>Amount (₹)</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for row in records %}
+    <tr>
+        <td>{{ row.id }}</td>
+        <td>{{ row.customer }}</td>
+        <td>{{ row.ammount }}</td>
+        <td>{{ row.date[:10] }}</td>
+        <td>
+            <form method="POST" action="/delete/{{ row.id }}"
+                  onsubmit="return confirm('Are you sure you want to delete this entry?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="delete-btn" type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</div>
+
+<script>
+function toggleFilter() {
+    const body = document.getElementById("filterBody");
+    const arrow = document.getElementById("arrow");
+
+    if (body.style.maxHeight) {
+        body.style.maxHeight = null;
+        arrow.innerText = "▼";
+    } else {
+        body.style.maxHeight = body.scrollHeight + "px";
+        arrow.innerText = "▲";
+    }
+}
+</script>
+<script>
+    setTimeout(function () {
+
+        let flash = document.getElementById("flash-message");
+
+        if (flash) {
+            flash.style.transition = "opacity 0.5s";
+            flash.style.opacity = "0";
+
+            setTimeout(function () {
+                flash.remove();
+            }, 500);
+        }
+
+    }, 3000);
+</script>
+
+</body>
+</html>

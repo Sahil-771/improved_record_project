@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Manage Users</h1>
+
+<a href="{{ url_for('home') }}">⬅ Home</a>
+
+<br><br>
+
+<a href="{{ url_for('add_users') }}">
+    <button>Add New User</button>
+</a>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>Username</th>
+    <th>Action</th>
+</tr>
+
+{% for user in users %}
+
+<tr>
+
+    <td>{{ user.id }}</td>
+
+    <td>{{ user.username }}</td>
+
+    <td>
+
+        <form method="POST"
+              action="{{ url_for('delete_user', id=user.id) }}"
+              onsubmit="return confirm('Delete user {{ user.username }}?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">
+                Delete
+            </button>
+
+            <a href="{{ url_for('edit_user', id=user.id) }}">
+            <button type="button" class="edit-btn">
+                ✏️ Edit
+            </button>
+            </a>
+        </form>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

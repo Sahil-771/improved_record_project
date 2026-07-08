@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit User</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<a href="{{ url_for('users') }}" class="back-btn">
+    ⬅ Back to Manage Users
+</a>
+
+<h1>Edit User</h1>
+
+<div class="card">
+
+    <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"
+        <div class="form-row">
+
+            <div>
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    value="{{ user.username }}"
+                    required>
+            </div>
+
+            <div>
+                <label for="password">New Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Leave blank to keep current password">
+            </div>
+
+            <button type="submit">
+                Update User
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
