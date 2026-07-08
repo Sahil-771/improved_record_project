@@ -40,7 +40,6 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
     database_url or "sqlite:///app.db"
 )
 
-print("Database:", app.config["SQLALCHEMY_DATABASE_URI"])
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SECURE"] = False #true when deployed on https
